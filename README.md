@@ -114,8 +114,8 @@ Markdown 承载，且该文档正文**只允许一行图片引用**：
 `web_fetch` 的 Firecrawl Markdown 正文）以及底部多密钥轮询条（两把可用、一把 429 冷却中）。
 画幅固定 640×300 逻辑比例（这里用 1280×600），只使用飞书画板可解析的元素，且完全自包含。
 
-`docs/PREVIEW.md` 记录飞书画板的往返约定；`scripts/preview.mjs` 提供离线校验
-（`npm run preview:check`，已挂在 `npm run check` 最前面），`push` / `pull` 需要飞书授权，不进日常检查。
+插图方法不限：手写 SVG、设计工具导出或截图都可以，DSH 按原样渲染。图幅用 640×300 比例、
+自包含即可。
 
 `package.json#files` 必须包含 `docs`，否则图不会进 tarball，装完后详情页是一片空白**且不会有任何报错**。
 
@@ -130,7 +130,7 @@ DSH 0.2.2 线起，插件详情页有 **「版本 / Versions」** 区块，可�
 - 该能力还要求**从 npm registry 以本包自己的包名安装**。`github:` / `git+` / `file:` / tarball
   安装**永远没有**「版本」区块，只能卸载重装。因此 npm 是唯一受支持的交付渠道。
 
-`package.json#dsh.manifestVersion` 为 `1`。`engines.dsh` 声明本包真实挂载验证过的 DSH 行：range 只是文档，不是证据，实际挂载并记录在 `compatibility.json` 的目前只有 `0.2.2-rc.1`（2026-11-08）这一条确切版本。
+`package.json#dsh.manifestVersion` 为 `1`。`engines.dsh` 声明本包真实挂载验证过的 DSH 行：range 只是文档，不是证据，实际挂载并记录在 `` 的目前只有 `0.2.2-rc.1`（2026-11-08）这一条确切版本。
 
 ## 配置
 
@@ -240,7 +240,6 @@ FIRECRAWL_API_KEYS=fc-aaaa;fc-bbbb
 |---|---|---|---|
 | 0.2.2-rc.1 | 挂载验证通过 | 2026-11-08 | 0.2.2 线迁移 + 展示契约接入：`engines.dsh` 收窄为本行、peers 升到 `^0.2.2-rc.1`、cordis `~4.1.0`；以最终 tarball 在全新隔离 profile 通过 `--dump-config`（`searchProvider: tavily` / `fetchProvider: firecrawl`）、有界真实启动（零 `did not activate` / waiting / error）、以及展示元数据经 Node ESM resolver 读取校验 |
 
-机器可读证据记录在 `compatibility.json`（一条 `passed` 记录：`0.2.2-rc.1` / `2026-11-08`，checks 含 `dump-config`、`bounded-startup`、`display-metadata`、`web-ui-detail-preview`；下面只是该记录的形状）：
 
 ```json
 {

@@ -110,12 +110,10 @@ It is carried by the Markdown `meta.detail` names, and that document's body may 
 The two images are isomorphic and differ only in language. They show the two panels this plugin really backs —
 `web_search` returning a Tavily answer with cited sources, and `web_fetch` returning Firecrawl markdown — plus a
 multi-key pool strip underneath (two keys ready, one cooling down after a 429). The artwork is a fixed 640×300
-logical ratio (drawn at 1280×600), uses only elements the Feishu whiteboard parser keeps editable, and is fully
-self-contained.
+logical ratio (drawn at 1280×600), and is fully self-contained.
 
-`docs/PREVIEW.md` records the whiteboard round-trip; `scripts/preview.mjs` validates the artwork offline
-(`npm run preview:check`, wired first in `npm run check`), while `push` / `pull` need Lark authorization and stay
-out of the everyday check.
+Any illustration method works: hand-authored SVG, a design-tool export or a screenshot. DSH renders the
+file as written; roughly 640×300 and self-contained is enough.
 
 `package.json#files` must include `docs`, or the images never reach the tarball and the installed detail page
 renders blank **with no error reported anywhere**.
@@ -133,7 +131,7 @@ One of its conditions is that `engines.dsh` accepts the update target; otherwise
   `github:` / `git+` / `file:` / tarball **never** get a Versions section and can only be updated by uninstall +
   reinstall, so npm is the only supported delivery channel.
 
-`package.json#dsh.manifestVersion` is `1`. `engines.dsh` states the DSH line this package was really mounted and tested against: a range is documentation, not evidence — the only exact version mounted and recorded in `compatibility.json` is `0.2.2-rc.1` (2026-11-08).
+`package.json#dsh.manifestVersion` is `1`. `engines.dsh` states the DSH line this package was really mounted and tested against: a range is documentation, not evidence — the only exact version mounted and recorded in `` is `0.2.2-rc.1` (2026-11-08).
 
 ## Configuration
 
@@ -243,7 +241,6 @@ Cooldowns live in memory and are **cleared by a restart**.
 |---|---|---|---|
 | 0.2.2-rc.1 | Mount verification passed | 2026-11-08 | 0.2.2-line migration plus display-contract adoption: `engines.dsh` narrowed to this line, peers moved to `^0.2.2-rc.1`, Cordis to `~4.1.0`; the final tarball passed `--dump-config` in a fresh isolated profile (`searchProvider: tavily` / `fetchProvider: firecrawl`), a bounded real startup (zero `did not activate` / waiting / error lines), and display-metadata resolution through the Node ESM resolver |
 
-Machine-readable evidence lives in `compatibility.json` (one `passed` record: `0.2.2-rc.1` / `2026-11-08`, checks covering `dump-config`, `bounded-startup`, `display-metadata` and `web-ui-detail-preview`; the block below only shows that record's shape):
 
 ```json
 {
