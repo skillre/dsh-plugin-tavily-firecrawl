@@ -1,6 +1,6 @@
 # @skillre/dsh-plugin-tavily-firecrawl
 
-> Status: experimental · for DSH 0.4.0-alpha.1
+> Status: experimental · for DSH `0.4.0-alpha.1`
 
 Tavily search and Firecrawl fetch providers for the DeepSeek Harness web seam, with a rotating multi-key credential pool
 
