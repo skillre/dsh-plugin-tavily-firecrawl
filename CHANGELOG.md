@@ -2,7 +2,7 @@
 
 Product history for `@skillre/dsh-plugin-tavily-firecrawl`.
 
-## Unreleased — DSH 0.4.0-alpha.1 migration
+## 0.2.1 — DSH 0.4.0-alpha.1 migration
 
 - **Runtime declaration moves to the 0.4 alpha line.** `engines.dsh` is now
   `^0.4.0-alpha.1`; DSH peers and development dependencies align with

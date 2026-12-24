@@ -1,6 +1,6 @@
 {
   "name": "@skillre/dsh-plugin-tavily-firecrawl",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Tavily search and Firecrawl fetch providers for the DeepSeek Harness web seam, with a rotating multi-key credential pool",
   "icon": "./icon.svg",
   "type": "module",
