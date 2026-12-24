@@ -8,7 +8,7 @@
   "author": "skillre",
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.2-rc.1 <0.3.0"
+    "dsh": "^0.4.0-alpha.1"
   },
   "packageManager": "npm@11.12.1",
   "main": "lib/index.js",
@@ -76,26 +76,27 @@
     "artifacts:check": "node scripts/assert-lib-fresh.mjs"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "^3.18.4"
+    "@deepseek-ai/schemastery": "~3.20.2-alpha.3"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0",
-    "@deepseek-ai/dsh-launch-environment": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-web": "^0.2.2-rc.1"
+    "@deepseek-ai/cordis": "~4.2.2-alpha.3",
+    "@deepseek-ai/dsh-launch-environment": "^0.4.0-alpha.1",
+    "@deepseek-ai/dsh-web": "^0.4.0-alpha.1",
+    "react": "^19.3.1"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-credentials": "0.2.2-rc.1",
-    "@deepseek-ai/dsh-launch-environment": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-settings": "0.2.2-rc.1",
-    "@deepseek-ai/dsh-web": "^0.2.2-rc.1",
+    "@deepseek-ai/cordis": "4.2.2-alpha.3",
+    "@deepseek-ai/dsh-credentials": "0.4.0-alpha.1",
+    "@deepseek-ai/dsh-launch-environment": "^0.4.0-alpha.1",
+    "@deepseek-ai/dsh-settings": "0.4.0-alpha.1",
+    "@deepseek-ai/dsh-web": "^0.4.0-alpha.1",
     "@types/node": "^24.13.3",
-    "@types/react": "~18.3.1",
-    "@types/react-dom": "^18.3.1",
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "~19.3.0",
     "esbuild": "^0.25.12",
     "publint": "^0.3.24",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "5.9.3",
     "vitest": "^4.1.8"
   }

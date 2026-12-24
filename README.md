@@ -1,6 +1,6 @@
 # @skillre/dsh-plugin-tavily-firecrawl
 
-> 状态：experimental
+> 状态：experimental · 面向 DSH 0.4.0-alpha.1
 
 Tavily search and Firecrawl fetch providers for the DeepSeek Harness web seam, with a rotating multi-key credential pool
 
@@ -66,7 +66,7 @@ dsh web
 4. 将验证后的行为提升为 TypeScript、配置 schema、测试和 Bundle composition。
 5. 所有副作用必须在 stop/update 后清理。
 
-本包使用的运行时契约（`ctx.web` 的 `registerSearchProvider` / `registerFetchProvider` 经 `ctx.effect` 绑定 Fiber、重复 id 抛 `WebError('…already registered', 'WEB_DUPLICATE_PROVIDER')`、选择规则、`WEB_PROVIDER_CONFIGURED_MISSING` / `WEB_PROVIDER_CONFIGURED_UNAVAILABLE`、`search()` 按 `maxResults` 截断 `sources[]` 并置 `truncated`、非 2xx 页面是结果而非异常）均通过 live Inspect 与随包源码核对：DSH `0.2.2-rc.1`（`2026-11-08`）四个签名与 `0.2.0-rc.2` 逐字一致。该线新增了两个**可选**成员 —— `WebSearchProvider.ready?()` / `WebFetchProvider.ready?()` 与 `WebSearchSource.summary?` —— 不构成破坏性变更，本包不实现它们也能正常工作（seam 把没有 `ready()` 的 provider 视为 ready）。
+本包使用的运行时契约（`ctx.web` 的 `registerSearchProvider` / `registerFetchProvider` 经 `ctx.effect` 绑定 Fiber、重复 id 抛 `WebError('…already registered', 'WEB_DUPLICATE_PROVIDER')`、选择规则、`WEB_PROVIDER_CONFIGURED_MISSING` / `WEB_PROVIDER_CONFIGURED_UNAVAILABLE`、`search()` 按 `maxResults` 截断 `sources[]` 并置 `truncated`、非 2xx 页面是结果而非异常）均通过 live Inspect 与随包源码核对：DSH `0.2.2-rc.1`（`2026-11-08`）四个签名与 `0.2.0-rc.2` 逐字一致。该线新增了两个**可选**成员 —— `WebSearchProvider.ready?()` / `WebFetchProvider.ready?()` 与 `WebSearchSource.summary?` —— 不构成破坏性变更，本包不实现它们也能正常工作（seam 把没有 `ready()` 的 provider 视为 ready）。在 DSH `0.4.0-alpha.1`（`2026-12-24`）复核时 `registerSearchProvider` / `registerFetchProvider` 与 provider 接口仍在且签名一致；迁移后的包通过隔离 profile 的配置组合与有界真实启动验证。
 
 ## Bundle
 
@@ -124,13 +124,13 @@ Markdown 承载，且该文档正文**只允许一行图片引用**：
 DSH 0.2.2 线起，插件详情页有 **「版本 / Versions」** 区块，可一键原地更新。它的判定条件之一是
 `engines.dsh` 必须接受更新目标版本，否则目标被判 `incompatible-version`：
 
-- 本包 `engines.dsh` 为 `>=0.2.2-rc.1 <0.3.0`，由 `toolchain.json` 的 `minor-line` 策略派生，**不手写**。
-- DSH 用 `semver.satisfies(..., { includePrerelease: true })` 判定，所以该 range **接受** `0.2.2-rc.1`。
-  不要按严格 SemVer 的直觉把它收窄成 `^0.2.2` —— 那会挡住预发布版本。
+- 迁移到 DSH `0.4.0-alpha.1` 后，本包 `engines.dsh` 为 `^0.4.0-alpha.1`。
+- DSH 用 `semver.satisfies(..., { includePrerelease: true })` 判定，所以该 range 接受
+  `0.4.0-alpha.1` 及其后的 0.4.x 版本，不再接受 0.2.x / 0.3.x。
 - 该能力还要求**从 npm registry 以本包自己的包名安装**。`github:` / `git+` / `file:` / tarball
   安装**永远没有**「版本」区块，只能卸载重装。因此 npm 是唯一受支持的交付渠道。
 
-`package.json#dsh.manifestVersion` 为 `1`。`engines.dsh` 声明本包真实挂载验证过的 DSH 行：range 只是文档，不是证据，实际挂载并记录在 `` 的目前只有 `0.2.2-rc.1`（2026-11-08）这一条确切版本。
+`package.json#dsh.manifestVersion` 为 `1`。`engines.dsh` 声明本包真实挂载验证过的 DSH 线：range 只是文档，不是证据；当前记录的确切版本是 `0.4.0-alpha.1`（2026-12-24），`0.2.2-rc.1`（2026-11-08）保留为历史记录。
 
 ## 配置
 
@@ -238,22 +238,12 @@ FIRECRAWL_API_KEYS=fc-aaaa;fc-bbbb
 
 | DSH 版本 | 结果 | 验证日期 | 说明 |
 |---|---|---|---|
-| 0.2.2-rc.1 | 挂载验证通过 | 2026-11-08 | 0.2.2 线迁移 + 展示契约接入：`engines.dsh` 收窄为本行、peers 升到 `^0.2.2-rc.1`、cordis `~4.1.0`；以最终 tarball 在全新隔离 profile 通过 `--dump-config`（`searchProvider: tavily` / `fetchProvider: firecrawl`）、有界真实启动（零 `did not activate` / waiting / error）、以及展示元数据经 Node ESM resolver 读取校验 |
+| 0.4.0-alpha.1 | 挂载验证通过 | 2026-12-24 | 迁移到 0.4.0 线：`engines.dsh` 升为 `^0.4.0-alpha.1`，peers 对齐 Cordis `~4.2.2-alpha.3` / `dsh-launch-environment` `^0.4.0-alpha.1` / `dsh-web` `^0.4.0-alpha.1` / React `^19.3.1`，客户端关联服务键由 `remote.credentials` 改为 `remote:credentials`（属性访问 `ctx.remote.credentials` 不变）；最终 tarball 在隔离 `DSH_HOME` 的全新 web profile 通过 `--dump-config`（`searchProvider: tavily` / `fetchProvider: firecrawl` / `skillre-tavily-firecrawl` 行存在）、有界真实启动（发布监听 URL，零 `did not activate` / `skipping profile bundle` / `error` 行）、`npm run check`（类型检查、66 项测试、publint 与打包检查） |
+| 0.2.2-rc.1 | 挂载验证通过（历史） | 2026-11-08 | 0.2.2 线迁移 + 展示契约接入：`engines.dsh` 收窄为本行、peers 升到 `^0.2.2-rc.1`、cordis `~4.1.0`；以最终 tarball 在全新隔离 profile 通过 `--dump-config`（`searchProvider: tavily` / `fetchProvider: firecrawl`）、有界真实启动（零 `did not activate` / waiting / error）、以及展示元数据经 Node ESM resolver 读取校验 |
 
+> 历史说明：`0.1.7-rc.2`（2026-09-28）与 `0.2.0-rc.2`（2026-09-30）两条旧记录在 0.2.2 线迁移时被替换；`0.2.2-rc.1` 行作为历史证据保留。当前 `engines.dsh` 只声明 `^0.4.0-alpha.1`。
 
-```json
-{
-  "dsh": "<exact-version>",
-  "verifiedAt": "YYYY-MM-DD",
-  "result": "passed",
-  "checks": ["dump-config", "bounded-startup"]
-}
-```
-
-> 历史说明：`0.1.7-rc.2`（2026-09-28）与 `0.2.0-rc.2`（2026-09-30）两条旧记录在 0.2.2 线迁移时被替换，
-> 因为 `engines.dsh` 现在只声明本包真实挂载验证过的那一行；继续保留旧行会让 range 与实际证据脱节。
-
-Peer range 不是兼容性证据。写入证据后必须重新生成并挂载将要发布的最终 tarball，避免只验证了缺少证据文件的预备包。
+Peer range 不是兼容性证据。写入新证据后必须重新打包并挂载将要发布的最终 tarball，避免验证的不是最终产物。
 
 ## 安全与权限
 
@@ -273,7 +263,7 @@ Peer range 不是兼容性证据。写入证据后必须重新生成并挂载将
 
 - 冷却状态在内存中，重启 dsh 即清空（配额类错误也因此可能被提前重试）。
 - Key 池为空时，seam 只会给出通用的 `WEB_PROVIDER_CONFIGURED_UNAVAILABLE`；带每个 Key 状态与恢复时间的详细消息需要**至少一个 Key**。首次凭据解析完成后若仍无 Key，会打一条 `ctx.logger.warn` 提示该侧没有凭据。
-- **配置页依赖 DSH 的凭据服务与 `plugins.bundle.config` 槽**：两者在 `0.2.2-rc.1` 都存在；如果某个组合缺失，配置页不会注册（浏览器半也不加载），此时仍可用环境变量或插件行 `config` 供 Key。
+- **配置页依赖 DSH 的凭据服务与 `plugins.bundle.config` 槽**：两者在 `0.4.0-alpha.1` 仍存在；如果某个组合缺失，配置页不会注册（浏览器半也不加载），此时仍可用环境变量或插件行 `config` 供 Key。
 - **配置页只能保存/清除，不显示已存 Key 的内容**：凭据服务与 Remote 都不回传明文，页面只显示「已保存 / 未保存 / 由环境提供」。
 - **清除了仍可能有 Key**：清除只删凭据存储里的值；若同一引用在环境或 `.env` 里还有值，下一次请求仍会解析到它。
 - Firecrawl 侧只使用 seam 请求的 `url`，忽略其未来可能新增的其它选项（`web_fetch` 工具当前也只发送 `url`）。

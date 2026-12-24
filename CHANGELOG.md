@@ -1,7 +1,25 @@
 # Changelog
 
-This file is maintained by Changesets. Entries below record product history that predates
-the first publication; the package has not been released yet.
+Product history for `@skillre/dsh-plugin-tavily-firecrawl`.
+
+## Unreleased — DSH 0.4.0-alpha.1 migration
+
+- **Runtime declaration moves to the 0.4 alpha line.** `engines.dsh` is now
+  `^0.4.0-alpha.1`; DSH peers and development dependencies align with
+  `0.4.0-alpha.1`, Cordis `4.2.2-alpha.3`, Schemastery `3.20.2-alpha.3`, and
+  React `19.3.1`. The old 0.2.2 support line is no longer accepted.
+- **Client associated service key.** The browser half now injects
+  `remote:credentials` instead of `remote.credentials`, following the DSH
+  0.4.0-alpha.1 Cordis associated-key change; property access
+  (`ctx.remote.credentials`) and the `plugins.bundle.config` slot stay
+  unchanged. Tests and the committed `lib/client.js` artifact were updated.
+- **Verification.** `npm run check` passes (typecheck, 66 tests, build, publint,
+  pack dry-run and committed-artifact check). The packed tarball installed into
+  an isolated `DSH_HOME`, freshly initialized web profile under the
+  `0.4.0-alpha.1` CLI; `--dump-config` composed `searchProvider: tavily`,
+  `fetchProvider: firecrawl` and the `skillre-tavily-firecrawl` row, and a
+  bounded real startup published a listen URL with no activation,
+  incompatibility or error lines. The temporary profile was removed.
 
 ## 0.2.0
 

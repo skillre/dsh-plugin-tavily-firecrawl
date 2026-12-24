@@ -7,11 +7,12 @@
  * by `scripts/build-client.mjs`; the only runtime import is the baseline
  * `react` module served by the browser module table.
  *
- * Contracts consumed (read from the live DSH `0.2.0-rc.2` runtime; mirrored in
- * `./contracts.ts` rather than imported):
+ * Contracts consumed (read from the live DSH `0.4.0-alpha.1` runtime; mirrored
+ * in `./contracts.ts` rather than imported):
  * - `plugins.bundle.config` — keyed slot, key = this package's name, rendered
  *   on the bundle's page with `view: 'page'`;
- * - services `slots`, `locale` and the `remote.credentials` namespace.
+ * - services `slots`, `locale` and the `remote:credentials` associated service
+ *   (property access stays `ctx.remote.credentials`).
  *
  * The page is registered unconditionally: it writes credentials rather than
  * reading this entry's settings form, and this module only loads when its own
@@ -24,7 +25,7 @@ import type { ClientContext } from './contracts.js'
 import { createCredentialPage } from './view.js'
 
 /** Service names this module cannot run without (mirrors the shipped pages). */
-export const inject = ['slots', 'locale', 'remote', 'remote.credentials']
+export const inject = ['slots', 'locale', 'remote', 'remote:credentials']
 
 /** Slot the Plugins page dispatches a bundle's own configuration into. */
 const BUNDLE_CONFIG_SLOT = 'plugins.bundle.config'

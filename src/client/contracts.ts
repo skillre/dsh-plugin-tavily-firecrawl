@@ -4,13 +4,13 @@
  * Mirrored rather than imported so the browser half pulls no part of the DSH
  * client package graph into its own build — the envelope resolves exactly one
  * module table, so a real import would either fail at runtime or have to be
- * externalized. Everything below was read from the live runtime (DSH
- * `0.2.0-rc.2`): the Client `Service` catalog for `slots` and `locale`, the
- * slot catalog entry for `plugins.bundle.config`, the `credentials` Remote
- * namespace, and the shipped `dsh-client-ui-settings-web-search` page, which
- * consumes the same shapes. Re-query before widening this surface, and treat a
- * mismatch as a compatibility finding rather than a reason to loosen the
- * mirror.
+ * externalized. Everything below was checked against the live runtime (DSH
+ * `0.4.0-alpha.1`): the Client `Service` catalog for `slots` and `locale`, the
+ * slot catalog entry for `plugins.bundle.config`, the `remote:credentials`
+ * associated service exposed as the `credentials` Remote namespace, and the
+ * shipped `dsh-client-ui-settings-web-search` page, which consumes the same
+ * shapes. Re-query before widening this surface, and treat a mismatch as a
+ * compatibility finding rather than a reason to loosen the mirror.
  *
  * @module @skillre/dsh-plugin-tavily-firecrawl/client/contracts
  */
@@ -66,7 +66,7 @@ export interface CredentialInfoView {
   readonly writable?: boolean
 }
 
-/** The `remote.credentials` namespace: values are written, never read back. */
+/** The `remote:credentials` associated service (`ctx.remote.credentials`): values are written, never read back. */
 export interface CredentialsRemoteLike {
   /** Describe one or more references; returns no values, only their state. */
   describe(refs: string[]): Promise<RemoteResult<Record<string, CredentialInfoView>>>

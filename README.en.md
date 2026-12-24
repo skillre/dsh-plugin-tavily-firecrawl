@@ -1,6 +1,6 @@
 # @skillre/dsh-plugin-tavily-firecrawl
 
-> Status: experimental
+> Status: experimental · for DSH 0.4.0-alpha.1
 
 Tavily search and Firecrawl fetch providers for the DeepSeek Harness web seam, with a rotating multi-key credential pool
 
@@ -62,7 +62,7 @@ Update: the user selects a verified compatible version in the same **Plugins** m
 4. Promote verified behavior into TypeScript, configuration schemas, tests and Bundle composition.
 5. Prove that every side effect is removed on stop or update.
 
-Every runtime contract this package uses (`ctx.web` `registerSearchProvider` / `registerFetchProvider` bound to the current Fiber through `ctx.effect`; duplicate ids throwing `WebError('…already registered', 'WEB_DUPLICATE_PROVIDER')`; the selection rules; `WEB_PROVIDER_CONFIGURED_MISSING` / `WEB_PROVIDER_CONFIGURED_UNAVAILABLE`; `search()` truncating `sources[]` to `maxResults` and setting `truncated`; a non-2xx fetched page being a result rather than a throw) was verified through live Inspect plus the shipped sources on DSH `0.2.2-rc.1` (`2026-11-08`): all four signatures are byte-identical to `0.2.0-rc.2`. That line adds two **optional** members — `WebSearchProvider.ready?()` / `WebFetchProvider.ready?()` and `WebSearchSource.summary?` — which are not breaking and need no implementation here (the seam treats a provider without `ready()` as ready).
+Every runtime contract this package uses (`ctx.web` `registerSearchProvider` / `registerFetchProvider` bound to the current Fiber through `ctx.effect`; duplicate ids throwing `WebError('…already registered', 'WEB_DUPLICATE_PROVIDER')`; the selection rules; `WEB_PROVIDER_CONFIGURED_MISSING` / `WEB_PROVIDER_CONFIGURED_UNAVAILABLE`; `search()` truncating `sources[]` to `maxResults` and setting `truncated`; a non-2xx fetched page being a result rather than a throw) was verified through live Inspect plus the shipped sources on DSH `0.2.2-rc.1` (`2026-11-08`): all four signatures are byte-identical to `0.2.0-rc.2`. That line adds two **optional** members — `WebSearchProvider.ready?()` / `WebFetchProvider.ready?()` and `WebSearchSource.summary?` — which are not breaking and need no implementation here (the seam treats a provider without `ready()` as ready). Rechecked on DSH `0.4.0-alpha.1` (`2026-12-24`): `registerSearchProvider` / `registerFetchProvider` and the provider interfaces remain present with the same signatures; the migrated package passed composition and bounded real startup in an isolated profile.
 
 ## Bundle identity
 
@@ -124,14 +124,14 @@ From the DSH 0.2.2 line on, the plugin detail page carries a **Versions** sectio
 One of its conditions is that `engines.dsh` accepts the update target; otherwise the target is refused as
 `incompatible-version`:
 
-- `engines.dsh` here is `>=0.2.2-rc.1 <0.3.0`, derived from `toolchain.json`'s `minor-line` policy — **never hand-written**.
-- DSH judges it with `semver.satisfies(..., { includePrerelease: true })`, so this range **accepts** `0.2.2-rc.1`.
-  Do not narrow it to something like `^0.2.2` out of strict-SemVer instinct: that would reject the prerelease.
+- After the migration to DSH `0.4.0-alpha.1`, `engines.dsh` here is `^0.4.0-alpha.1`.
+- DSH judges it with `semver.satisfies(..., { includePrerelease: true })`, so this range accepts
+  `0.4.0-alpha.1` and later 0.4.x releases, and no longer accepts 0.2.x / 0.3.x.
 - The capability also requires installing **from an npm registry under this package's own name**. Installs via
   `github:` / `git+` / `file:` / tarball **never** get a Versions section and can only be updated by uninstall +
   reinstall, so npm is the only supported delivery channel.
 
-`package.json#dsh.manifestVersion` is `1`. `engines.dsh` states the DSH line this package was really mounted and tested against: a range is documentation, not evidence — the only exact version mounted and recorded in `` is `0.2.2-rc.1` (2026-11-08).
+`package.json#dsh.manifestVersion` is `1`. `engines.dsh` states the DSH line this package was really mounted and tested against: a range is documentation, not evidence — the current recorded exact version is `0.4.0-alpha.1` (2026-12-24); `0.2.2-rc.1` (2026-11-08) is kept as history.
 
 ## Configuration
 
@@ -239,23 +239,12 @@ Cooldowns live in memory and are **cleared by a restart**.
 
 | DSH version | Result | Verified | Notes |
 |---|---|---|---|
-| 0.2.2-rc.1 | Mount verification passed | 2026-11-08 | 0.2.2-line migration plus display-contract adoption: `engines.dsh` narrowed to this line, peers moved to `^0.2.2-rc.1`, Cordis to `~4.1.0`; the final tarball passed `--dump-config` in a fresh isolated profile (`searchProvider: tavily` / `fetchProvider: firecrawl`), a bounded real startup (zero `did not activate` / waiting / error lines), and display-metadata resolution through the Node ESM resolver |
+| 0.4.0-alpha.1 | Mount verification passed | 2026-12-24 | Migrated to the 0.4.0 line: `engines.dsh` is now `^0.4.0-alpha.1`, peers align with Cordis `~4.2.2-alpha.3` / `dsh-launch-environment` `^0.4.0-alpha.1` / `dsh-web` `^0.4.0-alpha.1` / React `^19.3.1`, and the Client associated service key moved from `remote.credentials` to `remote:credentials` (property access `ctx.remote.credentials` unchanged). The final tarball passed `--dump-config` in a fresh isolated `DSH_HOME` web profile (`searchProvider: tavily` / `fetchProvider: firecrawl` / the `skillre-tavily-firecrawl` row present), a bounded real startup (published listen URL; zero `did not activate` / `skipping profile bundle` / `error` lines), and `npm run check` (typecheck, 66 tests, publint and package checks). |
+| 0.2.2-rc.1 | Mount verification passed (historical) | 2026-11-08 | 0.2.2-line migration plus display-contract adoption: `engines.dsh` narrowed to this line, peers moved to `^0.2.2-rc.1`, Cordis to `~4.1.0`; the final tarball passed `--dump-config` in a fresh isolated profile (`searchProvider: tavily` / `fetchProvider: firecrawl`), a bounded real startup (zero `did not activate` / waiting / error lines), and display-metadata resolution through the Node ESM resolver |
 
+> History: the `0.1.7-rc.2` (2026-09-28) and `0.2.0-rc.2` (2026-09-30) records were replaced during the 0.2.2-line migration; the `0.2.2-rc.1` row is kept as historical evidence. The current `engines.dsh` declares only `^0.4.0-alpha.1`.
 
-```json
-{
-  "dsh": "<exact-version>",
-  "verifiedAt": "YYYY-MM-DD",
-  "result": "passed",
-  "checks": ["dump-config", "bounded-startup"]
-}
-```
-
-> History: the `0.1.7-rc.2` (2026-09-28) and `0.2.0-rc.2` (2026-09-30) records were replaced during the 0.2.2-line
-> migration, because `engines.dsh` now states only the line this package was really mounted and tested on. Keeping
-> the old records would decouple the range from the actual evidence.
-
-A peer range is not compatibility evidence. After recording evidence, rebuild and mount the exact final tarball so the tested artifact also contains that evidence.
+A peer range is not compatibility evidence. After recording new evidence, repack and mount the exact tarball to be published so the tested artifact is the final one.
 
 ## Security
 
@@ -275,7 +264,7 @@ See [UNINSTALL.md](UNINSTALL.md).
 
 - Cooldowns are in memory and reset on restart (so a quota refusal can be retried earlier than intended).
 - With an empty key pool the seam reports only its generic `WEB_PROVIDER_CONFIGURED_UNAVAILABLE`; the rich per-key state and recovery estimate need **at least one key**. A `ctx.logger.warn` is emitted once the first credential read settles with no key.
-- **The configuration page needs DSH's credentials service and the `plugins.bundle.config` slot**: both exist on `0.2.2-rc.1`; on a composition without them the page is not registered (the browser half does not load either) and keys come from the environment or the plugin row's `config` as before.
+- **The configuration page needs DSH's credentials service and the `plugins.bundle.config` slot**: both still exist on `0.4.0-alpha.1`; on a composition without them the page is not registered (the browser half does not load either) and keys come from the environment or the plugin row's `config` as before.
 - **The page saves and clears, it never displays a stored key**: neither the credentials service nor its Remote namespace returns the literal, so the page shows only "stored / not stored / supplied by the environment".
 - **Clearing may still leave a key**: clearing removes only the stored value, so a value for the same reference in the environment or a `.env` file keeps answering on the next request.
 - The Firecrawl side uses only the seam request's `url` and ignores any other option a future seam revision might add (`web_fetch` currently sends `url` only).

@@ -101,7 +101,7 @@ function loadClient(): ClientModule {
 describe('browser half', () => {
   it('registers one configuration page under the bundle package name', () => {
     const client = loadClient()
-    expect(client.inject).toEqual(['slots', 'locale', 'remote', 'remote.credentials'])
+    expect(client.inject).toEqual(['slots', 'locale', 'remote', 'remote:credentials'])
     expect(client.apply).toBeTypeOf('function')
 
     const harness = fakeClientContext()
